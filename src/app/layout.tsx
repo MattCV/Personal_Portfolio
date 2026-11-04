@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mateo Corrales Vinasco | Full Stack Developer",
+  title: "Mateo Corrales | Full Stack Developer",
   description:
-    "Portfolio of Mateo Corrales Vinasco, a full stack developer specializing in frontend development.",
+    "Portfolio of Mateo Corrales, a full stack developer specializing in frontend development.",
 };
 
 export default function RootLayout({

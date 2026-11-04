@@ -77,7 +77,7 @@ export default function Navbar() {
       <div className="mx-auto grid max-w-[1440px] grid-cols-[auto_1fr_auto] items-center gap-x-4 px-5 py-1 sm:px-8 md:h-16 md:px-12 lg:px-16">
         <Link href="#home" aria-label={copy.nav.home} className="h-12 w-12 shrink-0 sm:h-16 sm:w-16">
           <Image
-            src="/Logo_portfolio.svg"
+            src="/icon.svg"
             alt={copy.nav.logo}
             width={64}
             height={64}
