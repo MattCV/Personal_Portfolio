@@ -86,6 +86,10 @@ Framework preset: Next.js
 Build command: npm run build
 Output directory: .next
 Install command: npm install
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
 ```
 ## License
 
