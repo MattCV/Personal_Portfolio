@@ -1,46 +1,142 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mateo Corrales — Personal Portfolio
 
-## Getting Started
+Multilingual personal portfolio built with Next.js, React and TypeScript. It presents professional experience, projects, contact information and an interactive 3D badge.
 
-First, run the development server:
+## Features
+
+- English and Spanish language support.
+- Responsive Home, About, Projects and Contact sections.
+- Active navbar tracking while scrolling or selecting a section.
+- Interactive 3D badge using React Three Fiber and Drei.
+- Automatic smooth return to the badge's initial position.
+- Language-specific badge textures.
+- Formspree contact form.
+- Copy-email action with localized success feedback.
+
+## Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Three.js, React Three Fiber and Drei
+- Formspree
+
+## Requirements
+
+- Node.js 20 or newer
+- npm
+- A Formspree form for real contact submissions
+
+## Installation
+
+```bash
+git clone https://github.com/MattCV/Personal_Portfolio.git
+cd Personal_Portfolio
+npm install
+```
+
+Create the local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Replace the placeholder with the final ID of your Formspree form, not the complete URL:
+
+```env
+NEXT_PUBLIC_FORMSPREE_FORM_ID=your-form-id
+```
+
+## Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Contact form
-
-The contact form sends messages through [Formspree](https://formspree.io/) and does not expose a personal email address in the site code. Create a Formspree form, then copy its form ID into a `.env.local` file:
-
-```env
-NEXT_PUBLIC_FORMSPREE_FORM_ID=your_form_id
+```bash
+npm run lint
+npm run build
 ```
 
-Restart the development server after setting the variable. Formspree receives the submitted name, email, selected reason, generated subject, and message, then forwards the submission to the destination configured in your Formspree account. Set the same environment variable in your deployment provider.
+## Project structure
 
-## Learn More
+```text
+src/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+└── components/
+    ├── About.tsx
+    ├── Badge.tsx
+    ├── Contact.tsx
+    ├── Footer.tsx
+    ├── Hero.tsx
+    ├── LanguageProvider.tsx
+    ├── Navbar.tsx
+    ├── Projects.tsx
+    └── Scroll.tsx
 
-To learn more about Next.js, take a look at the following resources:
+public/
+├── Badge-Mateo-Texture.jpg
+├── Badge-Mateo-Texture-EN.jpg
+├── Logo_portfolio.svg
+└── clipboard.svg
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_FORMSPREE_FORM_ID` | Identifies the Formspree endpoint used by the contact form |
 
-## Deploy on Vercel
+Only public client-side values should use the `NEXT_PUBLIC_` prefix. Do not place private API keys or secrets in these variables. Configure `NEXT_PUBLIC_FORMSPREE_FORM_ID` in `.env.local` locally and in the Vercel project environment settings for deployment.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`.env.example` is safe to commit because it contains a placeholder only. `.env.local` and other local environment files are ignored by Git.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Vercel deployment
+
+1. Push the repository to GitHub.
+2. Import the repository into Vercel.
+3. Select Next.js when prompted.
+4. Add `NEXT_PUBLIC_FORMSPREE_FORM_ID` under **Project Settings > Environment Variables**.
+5. Assign it to the required environments and deploy.
+
+Recommended settings:
+
+```text
+Framework preset: Next.js
+Build command: npm run build
+Output directory: .next
+Install command: npm install
+```
+
+## Files excluded from Git
+
+`.gitignore` excludes generated and local-only content, including:
+
+- `node_modules/`
+- `.next/`
+- `out/` and `build/`
+- `.env.local` and other local environment files
+- `*.tsbuildinfo`
+- `.vercel/`
+- Coverage reports
+- Editor and operating-system files
+
+Keep `.env.example` committed as setup documentation, without real credentials.
+
+## License
+
+Personal portfolio project. All rights reserved unless a license is explicitly added.

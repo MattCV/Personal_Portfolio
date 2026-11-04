@@ -23,6 +23,13 @@
 # misc
 .DS_Store
 *.pem
+Thumbs.db
+.vscode/
+.idea/
+
+# local logs and caches
+*.log
+.cache/
 
 # debug
 npm-debug.log*
