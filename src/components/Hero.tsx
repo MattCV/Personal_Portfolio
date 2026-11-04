@@ -23,9 +23,10 @@ export default function Hero() {
           
           {/* Etiquetas */}
           <div className="flex flex-wrap gap-2 sm:gap-3">
-            <span className="inline-flex h-8 w-40 items-center justify-center rounded-full border border-gray-700 px-3 py-1 text-xs text-gray-300 sm:text-sm">JavaScript</span>
-            <span className="inline-flex h-8 w-40 items-center justify-center rounded-full border border-gray-700 px-3 py-1 text-xs text-gray-300 sm:text-sm">React/TypeScript</span>
-            <span className="inline-flex h-8 w-40 items-center justify-center rounded-full border border-gray-700 px-3 py-1 text-xs text-gray-300 sm:text-sm">HTML/CSS</span>
+            <span className="inline-flex h-8 items-center justify-center rounded-full border border-white/20 bg-black/70 px-4 text-xs font-medium uppercase tracking-[0.14em] text-white sm:text-[10px]">JavaScript</span>
+            <span className="inline-flex h-8 items-center justify-center rounded-full border border-white/20 bg-black/70 px-4 text-xs font-medium uppercase tracking-[0.14em] text-white sm:text-[10px]">React/TypeScript</span>
+            <span className="inline-flex h-8 items-center justify-center rounded-full border border-white/20 bg-black/70 px-4 text-xs font-medium uppercase tracking-[0.14em] text-white sm:text-[10px]">HTML/CSS</span>
+            <span className="inline-flex h-8 items-center justify-center rounded-full border border-white/20 bg-black/70 px-4 text-xs font-medium uppercase tracking-[0.14em] text-white sm:text-[10px]">Python</span>
           </div>
         </div>
 

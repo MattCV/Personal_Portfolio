@@ -5,7 +5,7 @@ import { useLanguage } from './LanguageProvider';
 const socialLinks = [
   {
     label: 'GitHub',
-    href: 'https://github.com/MattCV?tab=repositories',
+    href: 'https://github.com/MattCV',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.74 2.48 3.4 1.75.1-.73.4-1.23.72-1.51-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.16-2.99-.12-.29-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.95.72.78 1.16 1.77 1.16 2.99 0 4.27-2.61 5.21-5.1 5.48.4.35.76 1.02.76 2.06v3.28c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
@@ -60,7 +60,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto max-w-6xl border-t border-white/[0.07] py-4 text-center text-xs text-gray-500">
-        © 2026 Mateo Corrales Vinasco. {copy.footer.rights}
+        © 2026 Mateo Corrales. {copy.footer.rights}
       </div>
     </footer>
   );

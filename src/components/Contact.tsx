@@ -1,6 +1,7 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import Image from 'next/image';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useLanguage } from './LanguageProvider';
 
 const reasonKeys = ['job', 'freelance', 'collaboration', 'other'] as const;
@@ -13,6 +14,8 @@ const initialForm = {
   message: '',
 };
 
+const emailAddress = 'mateo.corrales.vinasco@gmail.com';
+
 export default function Contact() {
   const { copy } = useLanguage();
   const [reason, setReason] = useState<ContactReason>('job');
@@ -20,6 +23,33 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<ContactError | null>(null);
   const [isSent, setIsSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+    };
+  }, []);
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = emailAddress;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    setCopied(true);
+    if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+    copiedTimerRef.current = setTimeout(() => setCopied(false), 2500);
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -179,13 +209,35 @@ export default function Contact() {
               </p>
             )}
 
-            <button
-              className="flex min-h-10 w-full max-w-[180px] items-center justify-center rounded-full border border-[#818cf8] bg-[#818cf8]/10 px-5 py-2 text-xs font-medium text-indigo-100 transition-colors duration-200 hover:bg-[#818cf8]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a5adff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090b] disabled:cursor-wait disabled:opacity-70"
-              disabled={isSubmitting}
-              type="submit"
-            >
-              {isSubmitting ? copy.contact.sending : copy.contact.submit}
-            </button>
+            <div className="flex flex-col gap-4 sm:h-[56px] sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+              <button
+                className="flex h-10 w-[180px] items-center justify-center rounded-full border border-[#818cf8] bg-[#818cf8]/10 px-5 py-2 text-xs font-medium text-indigo-100 transition-colors duration-200 hover:bg-[#818cf8]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a5adff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090b] disabled:cursor-wait disabled:opacity-70"
+                disabled={isSubmitting}
+                type="submit"
+              >
+                {isSubmitting ? copy.contact.sending : copy.contact.submit}
+              </button>
+
+              <div className="flex w-full flex-col items-start sm:w-[160px]">
+                <button
+                  className={`flex h-8 w-full items-center justify-start gap-2 rounded-lg border px-3 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090b] sm:w-[160px] ${
+                    copied
+                      ? 'border-emerald-400/70 bg-emerald-500/15 text-emerald-300 focus-visible:ring-emerald-400'
+                      : 'border-[#818cf8]/70 bg-[#08090b] text-indigo-100 hover:border-[#a5adff] hover:bg-[#818cf8]/10 focus-visible:ring-[#a5adff]'
+                  }`}
+                  aria-live="polite"
+                  onClick={handleCopyEmail}
+                  type="button"
+                >
+                  <Image className="h-3.5 w-3.5 shrink-0" src="/clipboard.svg" width={14} height={14} alt="" aria-hidden="true" />
+                  <span>{copied ? copy.contact.copiedEmail : copy.contact.copyEmail}</span>
+                </button>
+                <span className="mt-2 w-full whitespace-nowrap text-left text-[11px] text-gray-500">
+                  {copy.contact.emailDirectContact}
+                </span>
+              </div>
+            </div>
+
           </form>
         </div>
       </div>

@@ -1,10 +1,10 @@
 "use client"
 
 import * as THREE from 'three'
-import { Suspense } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Environment, Lightformer, OrbitControls, useGLTF, useTexture } from '@react-three/drei'
-import type { GLTF } from 'three-stdlib'
+import type { GLTF, OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import type { ObjectMap } from '@react-three/fiber'
 import { useLanguage } from './LanguageProvider'
 
@@ -23,16 +23,102 @@ type BadgeGLTF = GLTF & ObjectMap & {
 
 export default function BadgeComponent({ compact = false }: { compact?: boolean }) {
   const { copy } = useLanguage()
+  const controlsRef = useRef<OrbitControlsImpl>(null)
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const resetAnimationRef = useRef<number | null>(null)
+  const hasMovedRef = useRef(false)
+
+  const clearResetTimer = () => {
+    if (resetTimerRef.current) {
+      clearTimeout(resetTimerRef.current)
+      resetTimerRef.current = null
+    }
+  }
+
+  const startSmoothReset = () => {
+    const controls = controlsRef.current
+    if (!controls) return
+
+    if (resetAnimationRef.current !== null) {
+      cancelAnimationFrame(resetAnimationRef.current)
+      resetAnimationRef.current = null
+    }
+
+    const camera = controls.object as THREE.PerspectiveCamera
+    const startPosition = camera.position.clone()
+    const startTarget = controls.target.clone()
+    const endPosition = new THREE.Vector3(0, 0, compact ? 9 : 13)
+    const endTarget = new THREE.Vector3(0, -0.35, 0)
+    const startDirection = startPosition.clone().sub(startTarget).normalize()
+    const endDirection = endPosition.clone().sub(endTarget).normalize()
+    const startDistance = startPosition.distanceTo(startTarget)
+    const endDistance = endPosition.distanceTo(endTarget)
+    const duration = 900
+    const startedAt = performance.now()
+
+    hasMovedRef.current = false
+    controls.enabled = false
+
+    const animateReset = (now: number) => {
+      const progress = Math.min((now - startedAt) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      const direction = startDirection.clone().lerp(endDirection, eased).normalize()
+      const distance = THREE.MathUtils.lerp(startDistance, endDistance, eased)
+      const target = startTarget.clone().lerp(endTarget, eased)
+
+      camera.position.copy(target).addScaledVector(direction, distance)
+      controls.target.copy(target)
+      camera.lookAt(target)
+      controls.update()
+
+      if (progress < 1) {
+        resetAnimationRef.current = requestAnimationFrame(animateReset)
+      } else {
+        camera.position.copy(endPosition)
+        controls.target.copy(endTarget)
+        controls.enabled = true
+        controls.update()
+        controls.saveState()
+        resetAnimationRef.current = null
+      }
+    }
+
+    resetAnimationRef.current = requestAnimationFrame(animateReset)
+  }
+
+  const scheduleReset = () => {
+    clearResetTimer()
+    resetTimerRef.current = setTimeout(() => {
+      if (!hasMovedRef.current) return
+      resetTimerRef.current = null
+      startSmoothReset()
+    }, 15_000)
+  }
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => controlsRef.current?.saveState())
+
+    return () => {
+      cancelAnimationFrame(frame)
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current)
+      if (resetAnimationRef.current !== null) cancelAnimationFrame(resetAnimationRef.current)
+    }
+  }, [])
 
   return (
     <div
-      className={`relative touch-none ${
+      className={`relative cursor-grab touch-none active:cursor-grabbing ${
         compact
           ? 'h-52 w-52 sm:h-60 sm:w-60'
-          : 'h-[min(62vh,440px)] min-h-[320px] w-full sm:h-[min(72vh,600px)] sm:min-h-[400px]'
+          : 'h-[min(68vh,500px)] min-h-[340px] w-full sm:h-[min(74vh,560px)] sm:min-h-[400px]'
       }`}
     >
-      <Canvas camera={{ position: [0, 0, compact ? 9 : 13], fov: compact ? 30 : 25 }} gl={{ alpha: true }}>
+      <Canvas
+        camera={{ position: [0, 0, compact ? 9 : 13], fov: compact ? 30 : 25 }}
+        dpr={[1, 2]}
+        gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+        style={{ touchAction: 'none' }}
+      >
         <ambientLight intensity={Math.PI} />
         <Suspense fallback={null}>
           <BadgeModel />
@@ -44,16 +130,32 @@ export default function BadgeComponent({ compact = false }: { compact?: boolean 
           </Environment>
         </Suspense>
         <OrbitControls
+          ref={controlsRef}
+          makeDefault
+          enableRotate
           enablePan={false}
           enableZoom={false}
+          enableDamping
+          dampingFactor={0.08}
+          target={[0, -0.35, 0]}
           minPolarAngle={0.15}
           maxPolarAngle={Math.PI - 0.15}
           rotateSpeed={0.7}
+          onStart={() => {
+            clearResetTimer()
+            hasMovedRef.current = true
+          }}
+          onChange={() => {
+            if (hasMovedRef.current) scheduleReset()
+          }}
+          onEnd={scheduleReset}
+          mouseButtons={{ LEFT: THREE.MOUSE.ROTATE }}
+          touches={{ ONE: THREE.TOUCH.ROTATE }}
         />
       </Canvas>
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute left-1/2 flex h-8 w-40 -translate-x-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-black/70 text-[9px] font-medium uppercase tracking-[0.14em] text-white sm:text-[10px] ${
+        className={`pointer-events-none absolute left-1/2 flex h-8 w-auto min-w-36 max-w-[calc(100%-2rem)] -translate-x-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-black/70 px-4 text-[9px] font-medium uppercase tracking-[0.14em] text-white sm:min-w-40 sm:text-[10px] ${
           compact ? 'hidden' : 'bottom-[12%] sm:bottom-[23.2%]'
         }`}
       >
@@ -74,7 +176,7 @@ function BadgeModel() {
   })
 
   return (
-    <group scale={2.75} position={[0, -0.8, -0.05]}>
+    <group scale={2.75} position={[0, -1.05, -0.05]}>
       <mesh geometry={nodes.card.geometry}>
         <meshPhysicalMaterial
           map={badgeTexture}

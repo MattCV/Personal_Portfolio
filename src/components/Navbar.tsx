@@ -19,39 +19,52 @@ export default function Navbar() {
   ];
 
   useEffect(() => {
-    const updateScrollState = () => {
+    let frameId: number | null = null;
+
+    const updateNavigationState = () => {
       const scrollY = window.scrollY;
       setHasScrolled(scrollY > 20);
 
-      if (scrollY <= 20) {
-        setActiveSection('home');
+      const sections = navigationSectionIds
+        .map((id) => document.getElementById(id))
+        .filter((section): section is HTMLElement => section !== null);
+
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        setActiveSection('contact');
+        return;
       }
+
+      const activationLine = Math.min(window.innerHeight * 0.35, 240);
+      let currentSection = 'home';
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= activationLine) {
+          currentSection = section.id;
+        } else {
+          break;
+        }
+      }
+
+      setActiveSection(currentSection);
     };
 
-    updateScrollState();
-    window.addEventListener('scroll', updateScrollState, { passive: true });
+    const handleScroll = () => {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(() => {
+        updateNavigationState();
+        frameId = null;
+      });
+    };
 
-    return () => window.removeEventListener('scroll', updateScrollState);
-  }, []);
+    updateNavigationState();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
 
-  useEffect(() => {
-    const sections = navigationSectionIds
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-35% 0px -55% 0px' },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    return () => {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   return (
@@ -81,6 +94,7 @@ export default function Navbar() {
               <Link
                 key={id}
                 href={`#${id}`}
+                onClick={() => setActiveSection(id)}
                 aria-current={isActive ? 'location' : undefined}
                 className={`relative py-1 transition-colors duration-200 after:absolute after:bottom-0 after:left-1/2 after:h-px after:w-full after:-translate-x-1/2 after:bg-white/75 after:transition-transform after:duration-300 after:content-[''] hover:text-white hover:after:scale-x-100 focus-visible:text-white focus-visible:outline-none focus-visible:after:scale-x-100 ${
                   isActive ? 'text-white after:scale-x-100' : 'after:scale-x-0'
