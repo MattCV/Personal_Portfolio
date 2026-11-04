@@ -22,7 +22,10 @@ type BadgeGLTF = GLTF & ObjectMap & {
 }
 
 export default function BadgeComponent({ compact = false }: { compact?: boolean }) {
-  const { copy } = useLanguage()
+  const { language, copy } = useLanguage()
+  const textureUrl = language === 'en'
+    ? '/Badge-Mateo-Texture-EN.jpg'
+    : '/Badge-Mateo-Texture.jpg'
   const controlsRef = useRef<OrbitControlsImpl>(null)
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const resetAnimationRef = useRef<number | null>(null)
@@ -121,7 +124,7 @@ export default function BadgeComponent({ compact = false }: { compact?: boolean 
       >
         <ambientLight intensity={Math.PI} />
         <Suspense fallback={null}>
-          <BadgeModel />
+          <BadgeModel textureUrl={textureUrl} />
           <Environment background={false} blur={0.75}>
             <Lightformer intensity={2} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
             <Lightformer intensity={3} color="white" position={[-1, -1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
@@ -169,10 +172,11 @@ export default function BadgeComponent({ compact = false }: { compact?: boolean 
   )
 }
 
-function BadgeModel() {
+function BadgeModel({ textureUrl }: { textureUrl: string }) {
   const { nodes, materials } = useGLTF(GLTF_URL) as BadgeGLTF
-  const badgeTexture = useTexture('/Badge-Mateo-Texture.jpg', (texture) => {
+  const badgeTexture = useTexture(textureUrl, (texture) => {
     texture.flipY = false
+    texture.needsUpdate = true
   })
 
   return (
