@@ -220,10 +220,10 @@ export default function Projects() {
                 showNextSlide();
               }
             }}
-            className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-[1120px] overflow-y-auto rounded-[20px] border border-[rgba(61,83,111,0.8)] bg-[linear-gradient(138deg,#17263c_7%,#101722_79%)] p-0 text-white shadow-[0_24px_64px_rgba(0,0,0,0.42)] backdrop:bg-black/55 backdrop:backdrop-blur-[2px] sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]"
+            className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[92vw] max-w-4xl overflow-y-auto rounded-[20px] border border-[rgba(61,83,111,0.8)] bg-[linear-gradient(138deg,#17263c_7%,#101722_79%)] p-0 text-white shadow-[0_24px_64px_rgba(0,0,0,0.42)] backdrop:bg-black/55 backdrop:backdrop-blur-[2px] sm:w-full"
           >
-            <div className="px-4 pb-6 pt-5 sm:px-7 sm:pb-8 sm:pt-7 lg:px-10 lg:pb-10">
-              <header className="mb-[10px] h-[80px] border-b border-[#35465f]/70">
+            <div className="p-5 sm:p-6">
+              <header className="mb-2 h-[76px] border-b border-[#35465f]/70">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-3">
@@ -252,7 +252,7 @@ export default function Projects() {
               </header>
 
               <div
-                className="relative flex w-full min-h-[240px] max-h-[62vh] touch-pan-y items-center justify-center overflow-hidden rounded-[12px] bg-[#090E1A]"
+                className="relative flex w-full min-h-[200px] max-h-[44vh] touch-pan-y items-center justify-center overflow-hidden rounded-[12px] bg-[#090E1A] [@media(max-height:800px)]:max-h-[38vh]"
                 onTouchStart={(event) => {
                   if (event.touches.length === 1) {
                     touchStartRef.current = {
@@ -289,8 +289,8 @@ export default function Projects() {
                     height={dekacheImageHeights[currentSlide]}
                     priority={currentSlide === 0}
                     quality={100}
-                    sizes="(max-width: 1120px) 100vw, 1040px"
-                    className="h-auto w-auto max-h-[62vh] max-w-full object-contain"
+                    sizes="(max-width: 896px) 92vw, 848px"
+                    className="h-auto w-auto max-h-[44vh] max-w-full object-contain [@media(max-height:800px)]:max-h-[38vh]"
                   />
                 ) : (
                   <div
@@ -313,7 +313,7 @@ export default function Projects() {
                 )}
               </div>
 
-              <div className="mt-3 flex h-8 items-center justify-between gap-3 font-mono text-[9px] font-medium uppercase tracking-[0.08em] sm:text-[10px]">
+              <div className="mt-2 flex h-8 items-center justify-between gap-4 font-mono text-[9px] font-medium uppercase tracking-[0.08em] sm:text-[10px]">
                 <span className="min-w-0 flex-1 truncate text-[#a9c4ff]">
                   {String(currentSlide + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')} · {previewImages.length > 0
                     ? copy.projects.preview.imageCaptions[currentSlide]
@@ -344,14 +344,14 @@ export default function Projects() {
                   {copy.projects.preview.mobileNavigationHint}
                 </span>
               </div>
-              <div aria-hidden="true" className="relative mt-[10px] h-[3px] w-full overflow-hidden bg-[#34435a]">
+              <div aria-hidden="true" className="relative mt-2 h-[3px] w-full overflow-hidden bg-[#34435a]">
                 <div
                   className="absolute inset-y-0 left-0 w-full origin-left bg-[#9dbaff] will-change-transform transition-transform duration-150 ease-out"
                   style={{ transform: `scaleX(${(currentSlide + 1) / slideCount})` }}
                 />
               </div>
 
-              <div className="mt-6 grid gap-7 xl:grid-cols-[minmax(0,650px)_340px] xl:gap-[50px]">
+              <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.7fr)_minmax(0,0.9fr)]">
                 <div>
                   <h3 className="mb-2 font-mono text-[10px] font-medium uppercase leading-[18px] tracking-[0.08em] text-[#a9c4ff]">
                     {copy.projects.preview.about}
@@ -385,7 +385,7 @@ export default function Projects() {
                       href={projectLinks[selectedProject]}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-8 flex h-[50px] items-center justify-between gap-3 rounded-[9px] bg-white px-[22px] text-[15px] font-semibold text-[#101c32] transition hover:bg-[#dbe8ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9dbaff] xl:mt-[51px]"
+                      className="mt-4 flex h-[50px] items-center justify-between gap-3 rounded-[9px] bg-white px-[22px] text-[15px] font-semibold text-[#101c32] transition hover:bg-[#dbe8ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9dbaff]"
                     >
                       {copy.projects.preview.viewGithub}
                       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none">
