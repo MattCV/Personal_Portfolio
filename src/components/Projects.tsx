@@ -252,7 +252,9 @@ export default function Projects() {
               </header>
 
               <div
-                className="relative flex w-full min-h-[200px] max-h-[44vh] touch-pan-y items-center justify-center overflow-hidden rounded-[12px] bg-[#090E1A] [@media(max-height:800px)]:max-h-[38vh]"
+                className={`relative w-full touch-pan-y overflow-hidden rounded-[12px] bg-[#090E1A] ${
+                  previewImages.length === 0 ? 'flex min-h-[200px] items-center justify-center' : ''
+                }`}
                 onTouchStart={(event) => {
                   if (event.touches.length === 1) {
                     touchStartRef.current = {
@@ -290,7 +292,7 @@ export default function Projects() {
                     priority={currentSlide === 0}
                     quality={100}
                     sizes="(max-width: 896px) 92vw, 848px"
-                    className="h-auto w-auto max-h-[44vh] max-w-full object-contain [@media(max-height:800px)]:max-h-[38vh]"
+                    className="block h-auto w-full object-contain"
                   />
                 ) : (
                   <div
